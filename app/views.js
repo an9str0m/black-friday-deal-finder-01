@@ -10,7 +10,7 @@ export const pctOff = (d) => Math.round((1 - d.price / d.was) * 100);
 export const saved = (d) => Math.round((d.was - d.price) * 100) / 100;
 
 export const VERDICTS = {
-  real: { label: "● REAL DEAL", blurb: "A deep, verified cut — at least ~45% off, or a record / all-time low." },
+  real: { label: "● REAL DEAL", blurb: "A deep, verified cut — at least ~45% off, or a record low by a wide margin under the usual price." },
   good: { label: "● GOOD DEAL", blurb: "A solid 28–44% cut, or a smaller cut that is still the lowest price seen." },
   small: { label: "● SMALL CUT", blurb: "Under ~28% off. Real, but modest — Cyber Monday may do better." },
 };
@@ -31,7 +31,7 @@ export function headerStats(el) {
     `<span class="stat"><b>${stores().length}</b> stores</span>`,
     `<span class="stat"><b>${realCount}</b> graded REAL</span>`,
     `<span class="stat">biggest saving <b>${money(saved(best))}</b></span>`,
-    `<span class="stat">checked <b>${checkedLabel(CHECKED)}</b></span>`,
+    `<span class="stat">prices read <b>${checkedLabel(CHECKED)}</b></span>`,
   ].join("");
 }
 
@@ -62,12 +62,13 @@ function card(d) {
     </div>
     <h2><a href="#/deal/${d.id}">${d.title}</a></h2>
     <div class="store-line">at <b>${d.store}</b></div>
+    <p class="card-note">${d.note}</p>
     <div class="price-row">
       <span class="price">${money(d.price)}</span>
       <span class="was">${money(d.was)}</span>
       <span class="save">−${pctOff(d)}% · save ${money(saved(d))}</span>
     </div>
-    <div class="checked">Price checked ${checkedLabel(d.checked)}</div>
+    <div class="checked">Read ${checkedLabel(d.checked)} · Source: ${d.source}</div>
     <div class="card-actions">
       <a class="btn btn-store" href="${d.url}" target="_blank" rel="noopener">View at ${d.store}</a>
       <a class="btn btn-detail" href="#/deal/${d.id}">Why?</a>
@@ -79,9 +80,10 @@ export function boardView(root) {
   root.innerHTML = `
     <section class="hero">
       <h1>Black Friday deals, <span class="hl">graded honestly.</span></h1>
-      <p>Every deal below was found and checked by hand during Black Friday week 2026 — the store, the sale price,
-      the usual price and the time it was checked. Each one carries our verdict, because a red sticker is not the
-      same thing as a real discount.</p>
+      <p>Every deal below was found during Black Friday week 2026 and read from the store's own Black Friday
+      release or a named deals source that had checked the price at the store — the sale price, the usual price,
+      the source and when we read it. Each one carries our verdict, because a red sticker is not the same thing
+      as a real discount.</p>
     </section>
     <section class="toolbar" aria-label="Search and filters">
       <div class="search-row">
@@ -167,7 +169,7 @@ export function dealView(root, id) {
         <div class="fact"><dt>Sale price</dt><dd>${money(d.price)}</dd></div>
         <div class="fact"><dt>Usual price</dt><dd>${money(d.was)}</dd></div>
         <div class="fact"><dt>You save</dt><dd>${money(saved(d))} (${pctOff(d)}%)</dd></div>
-        <div class="fact"><dt>Price checked</dt><dd>${checkedLabel(d.checked)}</dd></div>
+        <div class="fact"><dt>Price read (from source)</dt><dd>${checkedLabel(d.checked)}</dd></div>
         <div class="fact"><dt>Where we read it</dt><dd>${d.source}</dd></div>
       </dl>
       <div class="note-box">

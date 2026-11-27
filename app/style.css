@@ -112,6 +112,7 @@ body {
 .card h2 a { color: var(--text); text-decoration: none; }
 .card h2 a:hover { text-decoration: underline; }
 .store-line { color: var(--muted); font-size: 0.9rem; }
+.card-note { margin: 0; font-size: 0.86rem; color: #57493a; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .price-row { display: flex; align-items: baseline; gap: 0.55rem; margin-top: auto; flex-wrap: wrap; }
 .price { font-size: 1.75rem; font-weight: 800; color: var(--amber-deep); letter-spacing: -0.02em; }
 .was { color: var(--muted); text-decoration: line-through; font-size: 1rem; }
@@ -158,6 +159,13 @@ body {
 
 @media (max-width: 560px) {
   .head-stats { margin-left: 0; }
+  .head-stats .stat:nth-child(n+3) { display: none; }
+  .brand-tag { display: none; }
+  .hero p { display: none; }
+  .hero h1 { font-size: 1.45rem; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.3rem; }
+  .chip { white-space: nowrap; }
+  .toolbar { padding: 0.7rem; gap: 0.5rem; margin: 0.7rem 0 0.9rem; }
   .price { font-size: 1.5rem; }
   .detail .price { font-size: 2.1rem; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
